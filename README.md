@@ -1,1 +1,0 @@
-# bahriercan.github.io

@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .container-page {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-blue-600;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-navy text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-navy placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500;
+  }
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+  }
+}
+
+.hero-surface {
+  background:
+    radial-gradient(1200px 400px at 85% -10%, rgba(59, 130, 246, 0.25), transparent 60%),
+    radial-gradient(800px 300px at 0% 110%, rgba(20, 184, 166, 0.18), transparent 60%),
+    #0F172A;
+}
+
+/* Ana sayfa koyu aurora teması */
+.aurora-surface {
+  background-color: #040A24;
+}
+
+.aurora-glow {
+  position: absolute;
+  inset: -8% -8% -8% 28%;
+  background:
+    radial-gradient(48% 58% at 72% 18%, rgba(29, 94, 168, 0.72) 0%, rgba(20, 62, 130, 0.25) 55%, transparent 78%),
+    radial-gradient(44% 52% at 86% 42%, rgba(46, 139, 125, 0.68) 0%, rgba(36, 108, 106, 0.22) 55%, transparent 78%),
+    radial-gradient(50% 48% at 76% 78%, rgba(154, 168, 92, 0.62) 0%, rgba(74, 128, 98, 0.24) 52%, transparent 76%),
+    radial-gradient(36% 46% at 54% 54%, rgba(29, 94, 168, 0.55) 0%, transparent 72%);
+  filter: blur(42px);
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, #000 45%, transparent 100%);
+  pointer-events: none;
+}
+
+.aurora-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+.aurora-btn {
+  @apply inline-flex items-center justify-between gap-4 px-5 py-3.5 rounded-[2px] border border-cyan-400/35 bg-[#061233]/40 text-cyan-300/90 text-[11px] font-medium uppercase tracking-[0.18em] transition hover:border-cyan-300/70 hover:bg-cyan-400/10 hover:text-cyan-100;
+}
+
+.aurora-card {
+  @apply rounded-[3px] border border-cyan-400/20 bg-[#07102E]/70 backdrop-blur-sm;
+}
+
+/* Hero etkileşimli cam görev kartları (Command Dock) */
+.hero-dock-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  background: rgba(6, 17, 48, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), border-color 280ms ease, background-color 280ms ease, box-shadow 280ms ease;
+}
+
+.hero-dock-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.2), rgba(46, 139, 125, 0.08) 45%, transparent 75%);
+}
+
+.hero-dock-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  background: linear-gradient(90deg, #1D5EA8, #2E8B7D, #9AA85C);
+}
+
+.hero-dock-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(103, 232, 249, 0.5);
+  background: rgba(8, 22, 60, 0.72);
+  box-shadow: 0 14px 36px -14px rgba(14, 165, 233, 0.32);
+}
+
+.hero-dock-card:hover::before,
+.hero-dock-card:hover::after {
+  opacity: 1;
+}
+
+/* Ana sayfa modern geçişler (Linear / Vercel / Raycast tarzı) */
+@keyframes auroraDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-2%, 2.5%, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(1.5%, -1.5%, 0) scale(1.02);
+  }
+}
+
+.aurora-drift {
+  animation: auroraDrift 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes beamSweep {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(420%);
+    opacity: 0;
+  }
+}
+
+.horizon-beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.7), rgba(46, 139, 125, 0.65), transparent);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.4), 0 0 24px rgba(46, 139, 125, 0.22);
+  animation: beamSweep 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Alt bölüm geçişleri için hafif ışıklı ayırıcı */
+.section-divider {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(56, 189, 248, 0.2), transparent);
+  overflow: visible;
+}
+
+@keyframes dividerShimmer {
+  0% {
+    transform: translateX(-140%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateX(460%);
+    opacity: 0;
+  }
+}
+
+.divider-shimmer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(103, 232, 249, 0.9), rgba(154, 168, 92, 0.65), transparent);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+  animation: dividerShimmer 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-drift,
+  .horizon-beam,
+  .divider-shimmer {
+    animation: none;
+  }
+}
