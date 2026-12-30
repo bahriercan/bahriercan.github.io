@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import logoUrl from '../assets/logo.jpg'
+import logoUrl from '../assets/club-logo-aurora.png'
 import { usePublicData } from '../stores/publicData.js'
 import { gunAy, saat, kisaTarih } from '../lib/format.js'
 
@@ -112,11 +112,17 @@ function kartIsikGuncelle(event) {
       <div class="container-page relative z-10 w-full flex-1 flex flex-col items-center justify-between text-center pt-24 sm:pt-28 pb-20">
         <div class="w-full flex flex-col items-center">
           <!-- Kulüp logosu -->
-          <img
-            :src="logoUrl"
-            :alt="site.kulupAdi"
-            class="mx-auto w-24 h-24 sm:w-28 sm:h-28 mb-6 rounded-full object-cover ring-1 ring-cyan-400/30 shadow-[0_0_34px_rgba(34,211,238,0.22)]"
-          />
+          <div class="relative mx-auto mb-6 flex items-center justify-center">
+            <div
+              class="pointer-events-none absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.22)_0%,rgba(46,139,125,0.10)_52%,transparent_75%)] blur-xl"
+              aria-hidden="true"
+            ></div>
+            <img
+              :src="logoUrl"
+              :alt="site.kulupAdi"
+              class="relative h-28 sm:h-32 lg:h-[138px] w-auto object-contain drop-shadow-[0_0_22px_rgba(103,232,249,0.24)] select-none"
+            />
+          </div>
 
           <h1 class="font-display font-light text-4xl sm:text-6xl lg:text-[4.25rem] uppercase tracking-[0.28em] pl-[0.28em] text-white leading-[1.1]">
             {{ site.kulupAdi }}
