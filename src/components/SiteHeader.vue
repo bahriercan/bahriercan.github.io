@@ -1,9 +1,11 @@
 <script setup>
 import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
-import { site, publicNav } from '../config/site.js'
+import { publicNav } from '../config/site.js'
+import { usePublicData } from '../stores/publicData.js'
 
 const route = useRoute()
+const { state: publicData } = usePublicData()
 const mobileOpen = ref(false)
 const scrolled = ref(false)
 
@@ -33,7 +35,7 @@ onBeforeUnmount(() => {
     <div class="container-page h-16 flex items-center justify-between gap-4">
       <RouterLink to="/" class="flex items-center shrink-0">
         <span class="font-display text-white font-normal tracking-[0.16em] uppercase text-sm">
-          {{ site.kulupAdi }}
+          {{ publicData.site.kulupAdi }}
         </span>
       </RouterLink>
 

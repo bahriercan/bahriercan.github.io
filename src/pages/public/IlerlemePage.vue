@@ -1,28 +1,30 @@
 <script setup>
 import { computed } from 'vue'
 import PublicPageHero from '../../components/PublicPageHero.vue'
-import { etkinlikler, aksiyonlar, projeler, turBul, projeBul } from '../../data/ornek.js'
+import { usePublicData } from '../../stores/publicData.js'
 import { tarih } from '../../lib/format.js'
 
-const yapilanlar = computed(() => etkinlikler.filter((e) => e.durum === 'yapildi'))
+const { state: publicData, turBul, projeBul } = usePublicData()
+const yapilanlar = computed(() =>
+  publicData.etkinlikler.filter((event) => event.durum === 'yapildi')
+)
 const acikZamanCizelgesi = computed(() =>
-  etkinlikler
-    .filter((e) => e.gorunurluk === 'herkese_acik' && e.durum === 'yapildi')
+  yapilanlar.value
     .sort((a, b) => new Date(b.baslangic) - new Date(a.baslangic))
 )
 
 const stats = computed(() => {
   const toplantiSayisi = yapilanlar.value.length
-  const toplamKatilim = yapilanlar.value.reduce((acc, e) => acc + (e.katilanlar?.length || 0), 0)
+  const toplamKatilim = yapilanlar.value.reduce((acc, event) => acc + (event.katilimci_sayisi || 0), 0)
   const ortKatilim = toplantiSayisi ? (toplamKatilim / toplantiSayisi).toFixed(1) : '—'
-  const tamamGorev = aksiyonlar.filter((a) => a.durum === 'tamam').length
-  const aktifProjeSayisi = projeler.filter((p) => p.durum === 'Aktif').length
+  const publicProjeSayisi = publicData.projeler.length
+  const aktifProjeSayisi = publicData.projeler.filter((project) => project.durum === 'Aktif').length
 
   return [
-    { label: 'Yapılan toplantı / etkinlik', value: toplantiSayisi || '—' },
-    { label: 'Ortalama katılım', value: toplantiSayisi ? `${ortKatilim} kişi` : '—' },
-    { label: 'Tamamlanan görev', value: aksiyonlar.length ? `${tamamGorev} / ${aksiyonlar.length}` : '—' },
-    { label: 'Aktif proje', value: aktifProjeSayisi || '—' }
+    { label: 'Yapılan etkinlik', value: publicData.yuklendi ? toplantiSayisi : '—' },
+    { label: 'Ortalama katılım', value: publicData.yuklendi && toplantiSayisi ? `${ortKatilim} kişi` : '—' },
+    { label: 'Herkese açık proje', value: publicData.yuklendi ? publicProjeSayisi : '—' },
+    { label: 'Aktif proje', value: publicData.yuklendi ? aktifProjeSayisi : '—' }
   ]
 })
 </script>
@@ -44,7 +46,7 @@ const stats = computed(() => {
         </div>
       </div>
 
-      <div v-if="acikZamanCizelgesi.length" class="relative pl-6 border-l border-cyan-400/20 space-y-5">
+      <div v-if="publicData.yuklendi && acikZamanCizelgesi.length" class="relative pl-6 border-l border-cyan-400/20 space-y-5">
         <article
           v-for="e in acikZamanCizelgesi"
           :key="e.id"
@@ -66,12 +68,12 @@ const stats = computed(() => {
           <h3 class="mt-2.5 font-display font-medium text-lg text-white tracking-wide">{{ e.baslik }}</h3>
           <p v-if="e.public_ozet" class="mt-1.5 text-sm text-slate-300/80 leading-relaxed">{{ e.public_ozet }}</p>
           <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400 font-mono">
-            <span v-if="e.katilanlar?.length">{{ e.katilanlar.length }} katılımcı</span>
+            <span v-if="e.katilimci_sayisi">{{ e.katilimci_sayisi }} katılımcı</span>
             <span v-if="e.yer">{{ e.yer }}</span>
           </div>
         </article>
       </div>
-      <div v-else class="aurora-card p-12 text-center">
+      <div v-else-if="publicData.yuklendi" class="aurora-card p-12 text-center">
         <div class="text-sm font-display font-medium text-white">Zaman çizelgesi boş</div>
         <p class="mt-1.5 text-xs text-slate-400">Herkese açık özeti olan toplantılar ve etkinlikler burada kronolojik olarak listelenecek.</p>
       </div>

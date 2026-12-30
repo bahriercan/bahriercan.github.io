@@ -1,10 +1,10 @@
 <script setup>
 import { computed } from 'vue'
 import PublicPageHero from '../../components/PublicPageHero.vue'
-import { projeler, uyeBul } from '../../data/ornek.js'
-import { basHarfler } from '../../lib/format.js'
+import { usePublicData } from '../../stores/publicData.js'
 
-const acikProjeler = computed(() => projeler.filter((p) => p.public))
+const { state: publicData } = usePublicData()
+const acikProjeler = computed(() => publicData.projeler)
 </script>
 
 <template>
@@ -17,7 +17,7 @@ const acikProjeler = computed(() => projeler.filter((p) => p.public))
     />
 
     <section class="container-page relative z-10 py-14">
-      <div v-if="acikProjeler.length" class="grid gap-6 md:grid-cols-2">
+      <div v-if="publicData.yuklendi && acikProjeler.length" class="grid gap-6 md:grid-cols-2">
         <article
           v-for="p in acikProjeler"
           :key="p.id"
@@ -37,21 +37,12 @@ const acikProjeler = computed(() => projeler.filter((p) => p.public))
           <p class="mt-2 text-sm text-slate-300/80 leading-relaxed flex-1">{{ p.ozet }}</p>
 
           <div class="mt-6 pt-4 border-t border-cyan-400/10 flex items-center justify-between gap-4">
-            <div class="flex -space-x-2">
-              <span
-                v-for="uid in p.uyeler"
-                :key="uid"
-                :title="uyeBul(uid)?.ad_soyad"
-                class="w-8 h-8 rounded-full bg-[#091840] border border-cyan-400/30 text-cyan-200 text-[11px] font-mono font-semibold grid place-items-center ring-2 ring-[#07102E]"
-              >
-                {{ uyeBul(uid) ? basHarfler(uyeBul(uid).ad_soyad) : '?' }}
-              </span>
-            </div>
-            <span class="text-xs text-slate-400">{{ p.uyeler.length }} takım üyesi</span>
+            <span class="text-xs text-slate-400">Proje kodu</span>
+            <span class="text-xs font-mono text-cyan-200">{{ p.kod }}</span>
           </div>
         </article>
       </div>
-      <div v-else class="aurora-card p-12 text-center">
+      <div v-else-if="publicData.yuklendi" class="aurora-card p-12 text-center">
         <div class="text-sm font-display font-medium text-white">Henüz proje tanıtımı yok</div>
         <p class="mt-1.5 text-xs text-slate-400">Proje kararı verildiğinde tanıtımlar burada yer alacak.</p>
       </div>

@@ -1,9 +1,10 @@
 <script setup>
 import { ref } from 'vue'
 import PublicPageHero from '../../components/PublicPageHero.vue'
-import { galeri } from '../../data/ornek.js'
+import { usePublicData } from '../../stores/publicData.js'
 import { kisaTarih, tarih } from '../../lib/format.js'
 
+const { state: publicData } = usePublicData()
 const secili = ref(null)
 </script>
 
@@ -17,9 +18,9 @@ const secili = ref(null)
     />
 
     <section class="container-page relative z-10 py-14">
-      <div v-if="galeri.length" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div v-if="publicData.yuklendi && publicData.galeri.length" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <button
-          v-for="g in galeri"
+          v-for="g in publicData.galeri"
           :key="g.id"
           type="button"
           class="group aurora-card relative aspect-[4/3] overflow-hidden text-left hover:border-cyan-300/50 transition focus:outline-none focus:ring-2 focus:ring-cyan-400/50"
@@ -38,7 +39,7 @@ const secili = ref(null)
           </span>
         </button>
       </div>
-      <div v-else class="aurora-card p-12 text-center">
+      <div v-else-if="publicData.yuklendi" class="aurora-card p-12 text-center">
         <div class="text-sm font-display font-medium text-white">Henüz fotoğraf yok</div>
       </div>
     </section>

@@ -1,4 +1,4 @@
-// Tanıtım sitesi ayarları. Supabase bağlandığında `site_settings` tablosundan gelecek.
+// Defaults are used until the public site loads `site_settings` from Supabase.
 export const site = {
   kulupAdi: 'GAÜ Teknoloji Kulübü',
   kisaAd: 'GAÜ',

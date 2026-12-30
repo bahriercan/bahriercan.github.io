@@ -1,44 +1,37 @@
 <script setup>
 import { computed } from 'vue'
-import { site } from '../config/site.js'
 import logoUrl from '../assets/logo.jpg'
-import {
-  etkinlikler,
-  duyurular,
-  projeler,
-  uyeler,
-  galeri,
-  turBul,
-  projeBul,
-  duyuruKategoriBul
-} from '../data/ornek.js'
+import { usePublicData } from '../stores/publicData.js'
 import { gunAy, saat, kisaTarih } from '../lib/format.js'
 
+const { state: publicData, turBul, projeBul, duyuruKategoriBul } = usePublicData()
+const site = computed(() => publicData.site)
+
 const yaklasanEtkinlikler = computed(() =>
-  etkinlikler
-    .filter((e) => e.gorunurluk === 'herkese_acik' && e.durum === 'planlandi')
+  publicData.etkinlikler
+    .filter((e) => e.durum === 'planlandi' && new Date(e.baslangic) >= new Date())
     .sort((a, b) => new Date(a.baslangic) - new Date(b.baslangic))
 )
 
 const sonDuyurular = computed(() =>
-  [...duyurular]
+  [...publicData.duyurular]
     .sort((a, b) => new Date(b.tarih) - new Date(a.tarih))
     .slice(0, 3)
 )
 
-const aktifProjeler = computed(() => projeler.filter((p) => p.public))
-const miniGaleri = computed(() => galeri.slice(0, 4))
+const aktifProjeler = computed(() => publicData.projeler)
+const miniGaleri = computed(() => publicData.galeri.slice(0, 4))
 
 const ozetRakamlar = computed(() => [
-  { label: 'Aktif Proje', value: projeler.filter((p) => p.durum === 'Aktif').length },
-  { label: 'Aktif Üye', value: uyeler.filter((u) => u.aktif).length },
-  { label: 'Toplantı & Atölye', value: etkinlikler.filter((e) => e.durum === 'yapildi').length },
-  { label: 'Hedef Sezon', value: '2027' }
+  { label: 'Açık Proje', value: publicData.projeler.length },
+  { label: 'Duyuru', value: publicData.duyurular.length },
+  { label: 'Tamamlanan Etkinlik', value: publicData.etkinlikler.filter((e) => e.durum === 'yapildi').length },
+  { label: 'Hedef Sezon', value: site.value.hedefSezon || '—' }
 ])
 
 const instagramHandle = computed(() => {
-  if (!site.sosyal.instagram) return ''
-  const match = site.sosyal.instagram.replace(/\/+$/, '').split('/').pop()
+  if (!site.value.sosyal.instagram) return ''
+  const match = site.value.sosyal.instagram.replace(/\/+$/, '').split('/').pop()
   return match ? '@' + match : 'Instagram'
 })
 
@@ -55,7 +48,7 @@ const heroKategoriler = computed(() => [
     no: '02',
     to: '/ilerleme',
     baslik: 'Yolculuğumuz',
-    rozet: `${etkinlikler.filter((e) => e.durum === 'yapildi').length} toplantı`,
+    rozet: `${publicData.etkinlikler.filter((e) => e.durum === 'yapildi').length} etkinlik`,
     aciklama: 'Toplantı arşivi ve sezon ilerlemesi',
     ikon: 'yolculuk'
   },
@@ -63,7 +56,7 @@ const heroKategoriler = computed(() => [
     no: '03',
     to: '/duyurular',
     baslik: 'Duyurular',
-    rozet: `${duyurular.length} yazı`,
+    rozet: `${publicData.duyurular.length} yazı`,
     aciklama: 'Atölye haberleri ve teknik notlar',
     ikon: 'duyuru'
   },
@@ -71,7 +64,7 @@ const heroKategoriler = computed(() => [
     no: '04',
     to: '/galeri',
     baslik: 'Galeri',
-    rozet: `${galeri.length} kare`,
+    rozet: `${publicData.galeri.length} kare`,
     aciklama: 'Atölye ve test çalışmalarından kareler',
     ikon: 'galeri'
   }
@@ -289,7 +282,7 @@ function kartIsikGuncelle(event) {
           </RouterLink>
         </div>
 
-        <div v-if="aktifProjeler.length" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div v-if="publicData.yuklendi && aktifProjeler.length" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           <article
             v-for="p in aktifProjeler"
             :key="p.id"
@@ -304,12 +297,12 @@ function kartIsikGuncelle(event) {
             <h3 class="mt-4 font-display text-lg font-medium text-white tracking-wide">{{ p.ad }}</h3>
             <p class="mt-2 text-sm text-slate-300/80 leading-relaxed flex-1">{{ p.ozet }}</p>
             <div class="mt-5 pt-3 border-t border-cyan-400/10 flex items-center justify-between text-xs text-slate-400">
-              <span>{{ p.uyeler.length }} üye</span>
+              <span>Proje kodu: {{ p.kod }}</span>
               <span class="text-cyan-200 font-medium">{{ p.durum }}</span>
             </div>
           </article>
         </div>
-        <div v-else class="aurora-card p-10 text-center text-sm text-slate-400">
+        <div v-else-if="publicData.yuklendi" class="aurora-card p-10 text-center text-sm text-slate-400">
           Henüz herkese açık proje eklenmedi.
         </div>
       </section>
@@ -336,7 +329,7 @@ function kartIsikGuncelle(event) {
             </RouterLink>
           </div>
 
-          <div v-if="yaklasanEtkinlikler.length" class="space-y-3">
+          <div v-if="publicData.yuklendi && yaklasanEtkinlikler.length" class="space-y-3">
             <article
               v-for="e in yaklasanEtkinlikler"
               :key="e.id"
@@ -363,7 +356,7 @@ function kartIsikGuncelle(event) {
               </div>
             </article>
           </div>
-          <div v-else class="aurora-card p-10 text-center text-sm text-slate-400">
+          <div v-else-if="publicData.yuklendi" class="aurora-card p-10 text-center text-sm text-slate-400">
             Henüz yaklaşan herkese açık etkinlik yok.
           </div>
         </div>
@@ -379,7 +372,7 @@ function kartIsikGuncelle(event) {
             </RouterLink>
           </div>
 
-          <div v-if="sonDuyurular.length" class="space-y-3">
+          <div v-if="publicData.yuklendi && sonDuyurular.length" class="space-y-3">
             <article v-for="d in sonDuyurular" :key="d.id" class="aurora-card p-4 hover:border-cyan-300/45 transition">
               <div class="flex items-center justify-between gap-2 text-[11px]">
                 <span class="px-2 py-0.5 rounded-[2px] border border-cyan-400/25 bg-cyan-400/10 text-cyan-200 uppercase tracking-wider">
@@ -391,7 +384,7 @@ function kartIsikGuncelle(event) {
               <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">{{ d.ozet }}</p>
             </article>
           </div>
-          <div v-else class="aurora-card p-10 text-center text-sm text-slate-400">
+          <div v-else-if="publicData.yuklendi" class="aurora-card p-10 text-center text-sm text-slate-400">
             Henüz duyuru yok.
           </div>
         </div>
@@ -417,7 +410,7 @@ function kartIsikGuncelle(event) {
           </RouterLink>
         </div>
 
-        <div v-if="miniGaleri.length" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div v-if="publicData.yuklendi && miniGaleri.length" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <RouterLink
             v-for="g in miniGaleri"
             :key="g.id"
@@ -437,7 +430,7 @@ function kartIsikGuncelle(event) {
             </span>
           </RouterLink>
         </div>
-        <div v-else class="aurora-card p-10 text-center text-sm text-slate-400">
+        <div v-else-if="publicData.yuklendi" class="aurora-card p-10 text-center text-sm text-slate-400">
           Henüz fotoğraf eklenmedi.
         </div>
       </section>

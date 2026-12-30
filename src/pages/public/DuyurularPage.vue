@@ -1,13 +1,14 @@
 <script setup>
 import { ref, computed } from 'vue'
 import PublicPageHero from '../../components/PublicPageHero.vue'
-import { duyurular, duyuruKategorileri, duyuruKategoriBul } from '../../data/ornek.js'
+import { usePublicData } from '../../stores/publicData.js'
 import { tarih } from '../../lib/format.js'
 
+const { state: publicData, duyuruKategoriBul } = usePublicData()
 const seciliKategori = ref('hepsi')
 
 const filtrelenmis = computed(() => {
-  const list = [...duyurular].sort((a, b) => new Date(b.tarih) - new Date(a.tarih))
+  const list = [...publicData.duyurular].sort((a, b) => new Date(b.tarih) - new Date(a.tarih))
   if (seciliKategori.value === 'hepsi') return list
   return list.filter((d) => d.kategori === seciliKategori.value)
 })
@@ -23,7 +24,7 @@ const filtrelenmis = computed(() => {
     />
 
     <section class="container-page relative z-10 py-14 space-y-8">
-      <div v-if="duyurular.length" class="flex flex-wrap gap-2">
+      <div v-if="publicData.yuklendi && publicData.duyurular.length" class="flex flex-wrap gap-2">
         <button
           type="button"
           class="px-3.5 py-1.5 rounded-[2px] text-[11px] font-mono uppercase tracking-[0.16em] border transition"
@@ -32,10 +33,10 @@ const filtrelenmis = computed(() => {
             : 'bg-[#07102E]/60 text-slate-300 border-cyan-400/20 hover:border-cyan-300/45 hover:text-white'"
           @click="seciliKategori = 'hepsi'"
         >
-          Tümü ({{ duyurular.length }})
+          Tümü ({{ publicData.duyurular.length }})
         </button>
         <button
-          v-for="k in duyuruKategorileri"
+          v-for="k in publicData.duyuruKategorileri"
           :key="k.id"
           type="button"
           class="px-3.5 py-1.5 rounded-[2px] text-[11px] font-mono uppercase tracking-[0.16em] border transition"
@@ -48,7 +49,7 @@ const filtrelenmis = computed(() => {
         </button>
       </div>
 
-      <div v-if="filtrelenmis.length" class="grid gap-5 md:grid-cols-2">
+      <div v-if="publicData.yuklendi && filtrelenmis.length" class="grid gap-5 md:grid-cols-2">
         <article
           v-for="d in filtrelenmis"
           :key="d.id"
@@ -64,7 +65,7 @@ const filtrelenmis = computed(() => {
           <p class="mt-2 text-sm text-slate-300/80 leading-relaxed">{{ d.ozet }}</p>
         </article>
       </div>
-      <div v-else class="aurora-card p-12 text-center">
+      <div v-else-if="publicData.yuklendi" class="aurora-card p-12 text-center">
         <div class="text-sm font-display font-medium text-white">Henüz duyuru yok</div>
       </div>
     </section>
