@@ -15,6 +15,7 @@ export const site = {
 export const publicNav = [
   { to: '/', label: 'Ana Sayfa' },
   { to: '/takimlar', label: 'Takımlar' },
+  { to: '/yonetim', label: 'Yönetim' },
   { to: '/ilerleme', label: 'İlerleme' },
   { to: '/duyurular', label: 'Duyurular' },
   { to: '/galeri', label: 'Galeri' }
