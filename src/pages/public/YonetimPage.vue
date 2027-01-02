@@ -12,19 +12,19 @@ function basHarfler(adSoyad) {
 }
 
 const ustYonetim = [
-  { no: '01', adSoyad: 'Emrecan Çakmak', unvan: 'Kulüp Başkanı' },
-  { no: '02', adSoyad: 'Ömer Faruk Vural', unvan: 'Kulüp Başkan Yardımcısı' }
+  { no: '01', adSoyad: 'Emrecan Çakmak', unvan: 'Kulüp Başkanı', eposta: 'emrecancakmakk@gmail.com' },
+  { no: '02', adSoyad: 'Ömer Faruk Vural', unvan: 'Kulüp Başkan Yardımcısı', eposta: 'omerfarukvural06@gmail.com' }
 ]
 
 const yonetimUyeleri = [
-  { no: '03', adSoyad: 'Halil İbrahim Karaca', unvan: 'Kulüp İletişim Sorumlusu' },
-  { no: '04', adSoyad: 'Nehir Sönmez', unvan: 'Kulüp Yazı İşleri Sorumlusu' },
-  { no: '05', adSoyad: 'Sudenur Çil', unvan: 'Kulüp Reklam ve Tanıtım Sorumlusu' },
-  { no: '06', adSoyad: 'Nevra Anik', unvan: 'Kulüp Etkinlik Sorumlusu' },
-  { no: '07', adSoyad: 'Yalçın Mert Yeten', unvan: 'Kulüp Üniversiteler Arası Kurul Temsilcisi' },
-  { no: '08', adSoyad: 'Berat Serçe', unvan: 'Kulüp Halkla İlişkiler Sorumlusu' },
-  { no: '09', adSoyad: 'Kemal Ege İbşir', unvan: 'Kulüp Disiplin Sorumlusu' },
-  { no: '10', adSoyad: 'Bahri Ercan', unvan: 'Kulüp Bilgi İşlem Sorumlusu' }
+  { no: '03', adSoyad: 'Halil İbrahim Karaca', unvan: 'Kulüp İletişim Sorumlusu', eposta: 'karacahalil70@gmail.com' },
+  { no: '04', adSoyad: 'Nehir Sönmez', unvan: 'Kulüp Yazı İşleri Sorumlusu', eposta: 'sonmeznehhir@gmail.com' },
+  { no: '05', adSoyad: 'Sudenur Çil', unvan: 'Kulüp Reklam ve Tanıtım Sorumlusu', eposta: 'sudenrcil@icloud.com' },
+  { no: '06', adSoyad: 'Nevra Anik', unvan: 'Kulüp Etkinlik Sorumlusu', eposta: 'aniknevra@gmail.com' },
+  { no: '07', adSoyad: 'Yalçın Mert Yeten', unvan: 'Kulüp Üniversiteler Arası Kurul Temsilcisi', eposta: 'yetenyalcinmert@gmail.com' },
+  { no: '08', adSoyad: 'Berat Serçe', unvan: 'Kulüp Halkla İlişkiler Sorumlusu', eposta: 'beratserce_987@gmail.com' },
+  { no: '09', adSoyad: 'Kemal Ege İbşir', unvan: 'Kulüp Disiplin Sorumlusu', eposta: 'ege12213443@gmail.com' },
+  { no: '10', adSoyad: 'Bahri Ercan', unvan: 'Kulüp Bilgi İşlem Sorumlusu', eposta: 'bahriercan01@gmail.com' }
 ]
 </script>
 
@@ -58,6 +58,17 @@ const yonetimUyeleri = [
             <h2 class="mt-2.5 font-display font-medium text-xl sm:text-2xl text-white tracking-wide">
               {{ kisi.adSoyad }}
             </h2>
+            <a
+              v-if="kisi.eposta"
+              :href="'mailto:' + kisi.eposta"
+              class="mt-2 inline-flex items-center gap-1.5 text-xs text-slate-300/80 hover:text-cyan-200 transition break-all"
+            >
+              <svg class="w-3.5 h-3.5 shrink-0 text-cyan-300/75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="M22 6l-10 7L2 6" />
+              </svg>
+              <span>{{ kisi.eposta }}</span>
+            </a>
           </div>
         </article>
       </div>
@@ -91,6 +102,17 @@ const yonetimUyeleri = [
             <p class="mt-2 text-xs text-cyan-200/90 leading-relaxed">
               {{ kisi.unvan }}
             </p>
+            <a
+              v-if="kisi.eposta"
+              :href="'mailto:' + kisi.eposta"
+              class="mt-3 pt-3 border-t border-cyan-400/10 flex items-center gap-1.5 text-[11px] text-slate-300/80 hover:text-cyan-200 transition break-all"
+            >
+              <svg class="w-3.5 h-3.5 shrink-0 text-cyan-300/75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="M22 6l-10 7L2 6" />
+              </svg>
+              <span>{{ kisi.eposta }}</span>
+            </a>
           </div>
         </article>
       </div>
