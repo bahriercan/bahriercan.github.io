@@ -379,16 +379,58 @@ function kartIsikGuncelle(event) {
           </div>
 
           <div v-if="publicData.yuklendi && sonDuyurular.length" class="space-y-3">
-            <article v-for="d in sonDuyurular" :key="d.id" class="aurora-card p-4 hover:border-cyan-300/45 transition">
-              <div class="flex items-center justify-between gap-2 text-[11px]">
-                <span class="px-2 py-0.5 rounded-[2px] border border-cyan-400/25 bg-cyan-400/10 text-cyan-200 uppercase tracking-wider">
-                  {{ duyuruKategoriBul(d.kategori)?.ad || d.kategori }}
-                </span>
-                <span class="text-slate-400 font-mono">{{ kisaTarih(d.tarih) }}</span>
-              </div>
-              <h3 class="mt-2.5 font-display font-medium text-white text-sm leading-snug">{{ d.baslik }}</h3>
-              <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">{{ d.ozet }}</p>
-            </article>
+            <template v-for="d in sonDuyurular" :key="d.id">
+              <a
+                v-if="d.baglanti_url && d.harici"
+                :href="d.baglanti_url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group aurora-card p-4 block hover:border-cyan-300/60 transition cursor-pointer"
+              >
+                <div class="flex items-center justify-between gap-2 text-[11px]">
+                  <span class="px-2 py-0.5 rounded-[2px] border border-cyan-400/25 bg-cyan-400/10 text-cyan-200 uppercase tracking-wider">
+                    {{ duyuruKategoriBul(d.kategori)?.ad || d.kategori }}
+                  </span>
+                  <span class="text-slate-400 font-mono">{{ kisaTarih(d.tarih) }}</span>
+                </div>
+                <h3 class="mt-2.5 font-display font-medium text-white text-sm leading-snug group-hover:text-cyan-100 transition">{{ d.baslik }}</h3>
+                <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">{{ d.ozet }}</p>
+                <div class="mt-2.5 inline-flex items-center gap-1 text-[11px] font-mono text-cyan-300/90 group-hover:text-cyan-100 transition">
+                  <span>{{ d.baglanti_etiket }}</span>
+                  <span aria-hidden="true">↗</span>
+                </div>
+              </a>
+
+              <RouterLink
+                v-else-if="d.baglanti_url"
+                :to="d.baglanti_url"
+                class="group aurora-card p-4 block hover:border-cyan-300/60 transition cursor-pointer"
+              >
+                <div class="flex items-center justify-between gap-2 text-[11px]">
+                  <span class="px-2 py-0.5 rounded-[2px] border border-cyan-400/25 bg-cyan-400/10 text-cyan-200 uppercase tracking-wider">
+                    {{ duyuruKategoriBul(d.kategori)?.ad || d.kategori }}
+                  </span>
+                  <span class="text-slate-400 font-mono">{{ kisaTarih(d.tarih) }}</span>
+                </div>
+                <h3 class="mt-2.5 font-display font-medium text-white text-sm leading-snug group-hover:text-cyan-100 transition">{{ d.baslik }}</h3>
+                <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">{{ d.ozet }}</p>
+                <div class="mt-2.5 inline-flex items-center gap-1 text-[11px] font-mono text-cyan-300/90 group-hover:text-cyan-100 transition">
+                  <span>{{ d.baglanti_etiket }}</span>
+                  <span aria-hidden="true">›</span>
+                </div>
+              </RouterLink>
+
+              <article v-else class="aurora-card p-4 hover:border-cyan-300/45 transition">
+                <div class="flex items-center justify-between gap-2 text-[11px]">
+                  <span class="px-2 py-0.5 rounded-[2px] border border-cyan-400/25 bg-cyan-400/10 text-cyan-200 uppercase tracking-wider">
+                    {{ duyuruKategoriBul(d.kategori)?.ad || d.kategori }}
+                  </span>
+                  <span class="text-slate-400 font-mono">{{ kisaTarih(d.tarih) }}</span>
+                </div>
+                <h3 class="mt-2.5 font-display font-medium text-white text-sm leading-snug">{{ d.baslik }}</h3>
+                <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">{{ d.ozet }}</p>
+              </article>
+            </template>
           </div>
           <div v-else-if="publicData.yuklendi" class="aurora-card p-10 text-center text-sm text-slate-400">
             Henüz duyuru yok.

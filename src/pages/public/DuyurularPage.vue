@@ -50,20 +50,69 @@ const filtrelenmis = computed(() => {
       </div>
 
       <div v-if="publicData.yuklendi && filtrelenmis.length" class="grid gap-5 md:grid-cols-2">
-        <article
-          v-for="d in filtrelenmis"
-          :key="d.id"
-          class="aurora-card p-6 hover:border-cyan-300/45 transition"
-        >
-          <div class="flex items-center justify-between gap-2 text-[11px]">
-            <span class="px-2 py-0.5 rounded-[2px] border border-cyan-400/25 bg-cyan-400/10 text-cyan-200 uppercase tracking-wider">
-              {{ duyuruKategoriBul(d.kategori)?.ad || d.kategori }}
-            </span>
-            <span class="text-slate-400 font-mono">{{ tarih(d.tarih) }}</span>
-          </div>
-          <h2 class="mt-3.5 font-display font-medium text-lg text-white tracking-wide">{{ d.baslik }}</h2>
-          <p class="mt-2 text-sm text-slate-300/80 leading-relaxed">{{ d.ozet }}</p>
-        </article>
+        <template v-for="d in filtrelenmis" :key="d.id">
+          <a
+            v-if="d.baglanti_url && d.harici"
+            :href="d.baglanti_url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group aurora-card p-6 flex flex-col justify-between hover:border-cyan-300/60 hover:-translate-y-0.5 transition duration-200 cursor-pointer"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="px-2 py-0.5 rounded-[2px] border border-cyan-400/25 bg-cyan-400/10 text-cyan-200 uppercase tracking-wider">
+                  {{ duyuruKategoriBul(d.kategori)?.ad || d.kategori }}
+                </span>
+                <span class="text-slate-400 font-mono">{{ tarih(d.tarih) }}</span>
+              </div>
+              <h2 class="mt-3.5 font-display font-medium text-lg text-white tracking-wide group-hover:text-cyan-100 transition">
+                {{ d.baslik }}
+              </h2>
+              <p class="mt-2 text-sm text-slate-300/80 leading-relaxed whitespace-pre-line">{{ d.ozet }}</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-cyan-400/10 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.14em] text-cyan-300/90 group-hover:text-cyan-100 transition">
+              <span>{{ d.baglanti_etiket }}</span>
+              <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+            </div>
+          </a>
+
+          <RouterLink
+            v-else-if="d.baglanti_url"
+            :to="d.baglanti_url"
+            class="group aurora-card p-6 flex flex-col justify-between hover:border-cyan-300/60 hover:-translate-y-0.5 transition duration-200 cursor-pointer"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="px-2 py-0.5 rounded-[2px] border border-cyan-400/25 bg-cyan-400/10 text-cyan-200 uppercase tracking-wider">
+                  {{ duyuruKategoriBul(d.kategori)?.ad || d.kategori }}
+                </span>
+                <span class="text-slate-400 font-mono">{{ tarih(d.tarih) }}</span>
+              </div>
+              <h2 class="mt-3.5 font-display font-medium text-lg text-white tracking-wide group-hover:text-cyan-100 transition">
+                {{ d.baslik }}
+              </h2>
+              <p class="mt-2 text-sm text-slate-300/80 leading-relaxed whitespace-pre-line">{{ d.ozet }}</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-cyan-400/10 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.14em] text-cyan-300/90 group-hover:text-cyan-100 transition">
+              <span>{{ d.baglanti_etiket }}</span>
+              <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">›</span>
+            </div>
+          </RouterLink>
+
+          <article
+            v-else
+            class="aurora-card p-6 hover:border-cyan-300/45 transition"
+          >
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="px-2 py-0.5 rounded-[2px] border border-cyan-400/25 bg-cyan-400/10 text-cyan-200 uppercase tracking-wider">
+                {{ duyuruKategoriBul(d.kategori)?.ad || d.kategori }}
+              </span>
+              <span class="text-slate-400 font-mono">{{ tarih(d.tarih) }}</span>
+            </div>
+            <h2 class="mt-3.5 font-display font-medium text-lg text-white tracking-wide">{{ d.baslik }}</h2>
+            <p class="mt-2 text-sm text-slate-300/80 leading-relaxed whitespace-pre-line">{{ d.ozet }}</p>
+          </article>
+        </template>
       </div>
       <div v-else-if="publicData.yuklendi" class="aurora-card p-12 text-center">
         <div class="text-sm font-display font-medium text-white">Henüz duyuru yok</div>

@@ -25,6 +25,46 @@ function assertSuccess(result) {
   return result.data
 }
 
+function duyuruBaglantiCoz(icerikMd) {
+  const ham = (icerikMd || '').trim()
+  if (!ham) return { baglanti_url: '', baglanti_etiket: '', harici: false }
+
+  let url = ''
+  let etiket = ''
+
+  if (ham.startsWith('{')) {
+    try {
+      const parsed = JSON.parse(ham)
+      if (parsed && typeof parsed.url === 'string') {
+        url = parsed.url.trim()
+        etiket = (parsed.etiket || '').trim()
+      }
+    } catch {
+      // düz metin olarak devam et
+    }
+  } else if (/^(https?:\/\/|mailto:|\/)/i.test(ham)) {
+    url = ham
+  }
+
+  if (!url || /^(javascript|data|vbscript):/i.test(url)) {
+    return { baglanti_url: '', baglanti_etiket: '', harici: false }
+  }
+
+  const harici = /^(https?:\/\/|mailto:)/i.test(url)
+  if (!etiket) {
+    const lower = url.toLowerCase()
+    if (lower.includes('instagram.com')) etiket = "Instagram'da Görüntüle"
+    else if (lower.includes('github.com')) etiket = "GitHub'da İncele"
+    else if (lower.includes('youtube.com') || lower.includes('youtu.be')) etiket = 'Videoyu İzle'
+    else if (lower.includes('linkedin.com')) etiket = "LinkedIn'de Gör"
+    else if (lower.includes('forms.gle') || lower.includes('docs.google.com/forms')) etiket = 'Forma Git'
+    else if (lower.includes('teknofest.org')) etiket = 'TEKNOFEST Sayfası'
+    else etiket = 'Bağlantıya Git'
+  }
+
+  return { baglanti_url: url, baglanti_etiket: etiket, harici }
+}
+
 function kategoriBul(kategoriler, slug) {
   return kategoriler.find((kategori) => kategori.id === slug) || { ad: slug }
 }
@@ -76,7 +116,7 @@ export function usePublicData() {
             .order('baslangic', { ascending: false }),
           supabase
             .from('announcements')
-            .select('id, kategori_slug, baslik, ozet, tarih')
+            .select('id, kategori_slug, baslik, ozet, icerik_md, tarih')
             .eq('public', true)
             .order('tarih', { ascending: false }),
           supabase
@@ -107,7 +147,8 @@ export function usePublicData() {
         }))
         state.duyurular = (assertSuccess(duyuruResult) || []).map((announcement) => ({
           ...announcement,
-          kategori: announcement.kategori_slug
+          kategori: announcement.kategori_slug,
+          ...duyuruBaglantiCoz(announcement.icerik_md)
         }))
         state.galeri = (assertSuccess(galeriResult) || []).map((item) => ({
           ...item,
